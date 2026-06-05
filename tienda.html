@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova - Computadoras y Componentes</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            nova: {
+              dark: '#0a0e1a',
+              card: '#111827',
+              accent: '#06b6d4',
+              highlight: '#22d3ee',
+              surface: '#1e293b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { font-family: 'Outfit', sans-serif; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .gradient-text { background: linear-gradient(135deg, #06b6d4, #22d3ee, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .card-glow:hover { box-shadow: 0 0 30px rgba(6, 182, 212, 0.15); }
+    .pulse-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-up { animation: slideUp 0.4s ease-out; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .float { animation: float 3s ease-in-out infinite; }
+    .promo-banner { background: linear-gradient(90deg, #0a0e1a, #1e293b, #0a0e1a); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/telemetry_sdk.js"></script>
+ </head>
+ <body class="h-full bg-nova-dark text-white overflow-auto">
+  <div id="app" class="w-full min-h-full">
+   <div class="promo-banner border-b border-cyan-900/30 py-2 px-4 text-center text-sm">
+    <span class="text-cyan-300 font-medium">🔥 CYBER WEEK: Hasta 30% OFF en tarjetas gráficas</span> <span class="mx-3 text-gray-600">|</span> <span class="text-gray-400">Envío gratis en compras +$15,000 MXN</span> <span class="mx-3 text-gray-600">|</span> <span class="text-emerald-400">💻 3 MSI en procesadores seleccionados</span>
+   </div>
+   <header class="sticky top-0 z-50 bg-nova-dark/95 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+      <div class="w-10 h-10 flex items-center justify-center overflow-hidden">
+  <img src="img/logo.jpeg" alt="Logo TechNova" class="max-w-full max-h-full object-contain">
+</div>
+      <div>
+       <h1 class="text-xl font-bold leading-tight" id="store-name-header">TechNova</h1>
+       <p class="text-[10px] text-cyan-400 font-mono tracking-widest">www.technova.mx</p>
+      </div>
+     </div>
+     <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
+      <a onclick="navigateTo('home')" class="hover:text-cyan-400 cursor-pointer transition">Inicio</a> <a onclick="navigateTo('catalog')" class="hover:text-cyan-400 cursor-pointer transition">Catálogo</a> <a onclick="navigateTo('promos')" class="hover:text-cyan-400 cursor-pointer transition">Promociones</a> <a onclick="navigateTo('blog')" class="hover:text-cyan-400 cursor-pointer transition">Blog</a> <a onclick="navigateTo('about')" class="hover:text-cyan-400 cursor-pointer transition">Nosotros</a> <a onclick="navigateTo('faq')" class="hover:text-cyan-400 cursor-pointer transition">FAQ</a> <a onclick="navigateTo('contact')" class="hover:text-cyan-400 cursor-pointer transition">Contacto</a>
+     </nav>
+     <div class="flex items-center gap-3">
+      <button onclick="navigateTo('login')" class="hidden sm:flex items-center gap-2 text-sm text-gray-300 hover:text-cyan-400 transition"><i data-lucide="user" class="w-4 h-4"></i><span>Cuenta</span></button> <button onclick="toggleCart()" class="relative p-2 rounded-lg bg-nova-surface hover:bg-cyan-900/30 transition"> <i data-lucide="shopping-cart" class="w-5 h-5 text-cyan-400"></i> <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-cyan-500 text-[10px] font-bold rounded-full flex items-center justify-center text-nova-dark hidden">0</span> </button> <button onclick="toggleMobileMenu()" class="lg:hidden p-2"><i data-lucide="menu" class="w-5 h-5"></i></button>
+     </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-800 bg-nova-dark px-4 py-4 space-y-3">
+     <a onclick="navigateTo('home');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Inicio</a> <a onclick="navigateTo('catalog');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Catálogo</a> <a onclick="navigateTo('promos');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Promociones</a> <a onclick="navigateTo('blog');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Blog</a> <a onclick="navigateTo('about');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Nosotros</a> <a onclick="navigateTo('faq');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">FAQ</a> <a onclick="navigateTo('contact');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Contacto</a> <a onclick="navigateTo('login');toggleMobileMenu()" class="block text-gray-300 hover:text-cyan-400 cursor-pointer">Mi Cuenta</a>
+    </div>
+   </header>
+   <main id="main-content"></main>
+   <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+    <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 hover:scale-110 transition-transform"> <i data-lucide="message-circle" class="w-6 h-6 text-white"></i> </button>
+    <div id="chat-box" class="hidden absolute bottom-16 right-0 w-80 bg-nova-card border border-gray-700 rounded-2xl shadow-2xl overflow-hidden slide-up">
+     <div class="bg-gradient-to-r from-cyan-600 to-blue-700 p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+       <div class="w-3 h-3 bg-emerald-400 rounded-full pulse-dot"></div><span class="font-semibold text-sm">Soporte TechNova</span>
+      </div><button onclick="toggleChat()" class="text-white/70 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+     </div>
+     <div id="chat-messages" class="p-4 h-60 overflow-y-auto space-y-3 scrollbar-hide">
+      <div class="bg-nova-surface rounded-xl rounded-tl-none p-3 text-sm text-gray-300 max-w-[85%]">
+       ¡Hola! 👋 Soy el asistente de TechNova. ¿En qué puedo ayudarte hoy?
+      </div>
+     </div>
+     <div class="p-3 border-t border-gray-700 flex gap-2">
+      <input id="chat-input" type="text" placeholder="Escribe tu mensaje..." class="flex-1 bg-nova-surface border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500" onkeypress="if(event.key==='Enter')sendChat()"> <button onclick="sendChat()" class="p-2 bg-cyan-600 rounded-lg hover:bg-cyan-500 transition"><i data-lucide="send" class="w-4 h-4"></i></button>
+     </div>
+    </div>
+   </div>
+   <div id="cart-sidebar" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/60" onclick="toggleCart()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-nova-card border-l border-gray-700 overflow-y-auto slide-up">
+     <div class="p-6">
+      <div class="flex items-center justify-between mb-6">
+       <h2 class="text-xl font-bold">Carrito de Compras</h2><button onclick="toggleCart()" class="p-2 hover:bg-nova-surface rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="cart-items" class="space-y-4 mb-6"></div>
+      <div id="cart-summary" class="hidden border-t border-gray-700 pt-4 space-y-2">
+       <div class="flex justify-between text-sm text-gray-400"><span>Subtotal</span><span id="cart-subtotal">$0</span>
+       </div>
+       <div class="flex justify-between text-sm text-gray-400"><span>IVA (16%)</span><span id="cart-iva">$0</span>
+       </div>
+       <div class="flex justify-between text-sm text-gray-400"><span>Envío</span><span id="cart-shipping">$0</span>
+       </div>
+       <div class="flex justify-between text-lg font-bold pt-2 border-t border-gray-700"><span>Total</span><span id="cart-total" class="text-cyan-400">$0</span>
+       </div>
+       <div class="mt-4 space-y-2">
+        <label class="text-xs text-gray-400 font-medium">Método de envío:</label> <select id="shipping-method" onchange="updateCart()" class="w-full bg-nova-surface border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"> <option value="standard">Estándar (3-5 días) - $149 MXN</option> <option value="express">Express (1-2 días) - $299 MXN</option> <option value="same_day">Mismo día (CDMX) - $499 MXN</option> <option value="free">Gratis (+$15,000 MXN)</option> </select>
+       </div>
+       <div class="mt-4 space-y-2">
+        <label class="text-xs text-gray-400 font-medium">Método de pago:</label>
+        <div class="grid grid-cols-1 gap-2">
+         <label class="flex items-center gap-3 p-3 bg-nova-surface rounded-lg cursor-pointer border border-gray-700 hover:border-cyan-500 transition"><input type="radio" name="payment" value="card" checked class="accent-cyan-500"><span class="text-sm">💳 Tarjeta de Crédito/Débito</span></label> <label class="flex items-center gap-3 p-3 bg-nova-surface rounded-lg cursor-pointer border border-gray-700 hover:border-cyan-500 transition"><input type="radio" name="payment" value="paypal" class="accent-cyan-500"><span class="text-sm">🅿️ PayPal</span></label> <label class="flex items-center gap-3 p-3 bg-nova-surface rounded-lg cursor-pointer border border-gray-700 hover:border-cyan-500 transition"><input type="radio" name="payment" value="transfer" class="accent-cyan-500"><span class="text-sm">🏦 Transferencia Bancaria (SPEI)</span></label> <label class="flex items-center gap-3 p-3 bg-nova-surface rounded-lg cursor-pointer border border-gray-700 hover:border-cyan-500 transition"><input type="radio" name="payment" value="oxxo" class="accent-cyan-500"><span class="text-sm">🏪 Pago en OXXO</span></label> <label class="flex items-center gap-3 p-3 bg-nova-surface rounded-lg cursor-pointer border border-gray-700 hover:border-cyan-500 transition"><input type="radio" name="payment" value="msi" class="accent-cyan-500"><span class="text-sm">📅 Meses sin intereses (3, 6, 12 MSI)</span></label>
+        </div>
+       </div><button onclick="checkout()" class="w-full mt-4 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition">Proceder al Pago</button>
+      </div>
+      <div id="cart-empty" class="text-center py-12 text-gray-500">
+       <i data-lucide="shopping-bag" class="w-16 h-16 mx-auto mb-4 opacity-30"></i>
+       <p>Tu carrito está vacío</p>
+      </div>
+     </div>
+    </div>
+   </div>
+   <footer class="bg-nova-card border-t border-gray-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4">
+       <div class="w-8 h-8 rounded bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-bold text-sm">
+        TN
+       </div><span class="font-bold">TechNova</span>
+      </div>
+      <p class="text-sm text-gray-400 mb-4">Tu tecnología, nuestra pasión. Desde 2018 ofreciendo las mejores soluciones en cómputo.</p>
+      <div class="flex gap-3">
+       <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-nova-surface flex items-center justify-center hover:bg-cyan-900/30 transition"><i data-lucide="facebook" class="w-4 h-4 text-cyan-400"></i></a> <a href="https://www.instagram.com/tech_nova_mx?igsh=NTd0OHd5amlsbWE4" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-nova-surface flex items-center justify-center hover:bg-cyan-900/30 transition"><i data-lucide="instagram" class="w-4 h-4 text-cyan-400"></i></a> <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-nova-surface flex items-center justify-center hover:bg-cyan-900/30 transition"><i data-lucide="twitter" class="w-4 h-4 text-cyan-400"></i></a> <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-nova-surface flex items-center justify-center hover:bg-cyan-900/30 transition"><i data-lucide="youtube" class="w-4 h-4 text-cyan-400"></i></a>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-3 text-sm">Enlaces</h4>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li><a onclick="navigateTo('catalog')" class="hover:text-cyan-400 cursor-pointer">Catálogo</a></li>
+       <li><a onclick="navigateTo('promos')" class="hover:text-cyan-400 cursor-pointer">Promociones</a></li>
+       <li><a onclick="navigateTo('blog')" class="hover:text-cyan-400 cursor-pointer">Blog</a></li>
+       <li><a onclick="navigateTo('about')" class="hover:text-cyan-400 cursor-pointer">Nosotros</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-3 text-sm">Legal</h4>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li><a onclick="navigateTo('privacy')" class="hover:text-cyan-400 cursor-pointer">Política de Privacidad</a></li>
+       <li><a onclick="navigateTo('cancellation')" class="hover:text-cyan-400 cursor-pointer">Política de Cancelación</a></li>
+       <li><a onclick="navigateTo('returns')" class="hover:text-cyan-400 cursor-pointer">Política de Devolución</a></li>
+       <li><a onclick="navigateTo('faq')" class="hover:text-cyan-400 cursor-pointer">FAQ</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-3 text-sm">Contacto</h4>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>contacto@technova.mx</li>
+       <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i>+52 (55) 1234-5678</li>
+       <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>Av. Reforma 222, CDMX</li>
+       <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>Lun-Sáb: 9:00 - 20:00</li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 py-4 text-center text-xs text-gray-500">
+     © 2026 TechNova. Todos los derechos reservados. | RFC: TNV180501XY3
+    </div>
+   </footer>
+  </div>
+
+  <script>
+    // State
+    let cart = [];
+    let currentPage = 'home';
+    let isLoggedIn = false;
+    let currentUser = null;
+
+    // Base de datos modificada (Reemplaza las rutas de ejemplo por tus archivos reales)
+    const products = [
+      { id: 1, name: 'NVIDIA RTX 4090 24GB', category: 'gpu', price: 42999, oldPrice: 49999, image: 'img/RTX_4090.png', badge: '30% OFF', desc: 'La GPU más potente del mercado', specs: ['24GB GDDR6X', '16384 CUDA Cores', 'PCIe 4.0 x16', 'Ray Tracing 3ra Gen', '450W TDP', 'DLSS 3.0'] },
+      { id: 2, name: 'AMD Ryzen 9 7950X', category: 'cpu', price: 14999, oldPrice: null, image: 'img/Ryzen_7950X.png', badge: '3 MSI', desc: 'Procesador de 16 núcleos para profesionales', specs: ['16 Cores / 32 Threads', '4.5 GHz Base / 5.7 GHz Boost', 'AM5 Socket', '170W TDP', 'Cache 80MB', 'PCIe 5.0'] },
+      { id: 3, name: 'Intel Core i9-14900K', category: 'cpu', price: 13499, oldPrice: 15499, image: 'img/Intel_14900K.png', badge: 'Popular', desc: 'El procesador gaming definitivo de Intel', specs: ['24 Cores (8P+16E)', '3.2 GHz Base / 6.0 GHz Boost', 'LGA 1700', '253W TDP', 'Cache 36MB', 'DDR5 Support'] },
+      { id: 4, name: 'Corsair Vengeance DDR5 32GB', category: 'ram', price: 3299, oldPrice: 3999, image: 'img/Corsair_DDR5_32GB.png', badge: 'Oferta', desc: 'Memoria de alto rendimiento DDR5', specs: ['32GB (2x16GB)', 'DDR5-6000 MHz', 'CL36-36-36-76', 'Intel XMP 3.0', 'Perfil bajo', 'Disipador aluminio'] },
+      { id: 5, name: 'Samsung 990 Pro 2TB NVMe', category: 'storage', price: 4599, oldPrice: null, image: 'img/Samsung 990 Pro 2TB NVMe.png', badge: null, desc: 'SSD NVMe Gen4 de máximo rendimiento', specs: ['2TB Capacidad', '7,450 MB/s Lectura', '6,900 MB/s Escritura', 'NVMe M.2 2280', 'V-NAND TLC', '1,200 TBW'] },
+      { id: 6, name: 'ASUS ROG Strix B650E-F', category: 'mobo', price: 7499, oldPrice: null, image: 'img/ASUS ROG Strix B650E-F.png', badge: null, desc: 'Motherboard AM5 para entusiastas', specs: ['AMD AM5 Socket', 'DDR5 hasta 6400MHz', 'PCIe 5.0 x16', 'WiFi 6E integrado', '2.5G Ethernet', 'USB 4.0 Type-C'] },
+      { id: 7, name: 'NVIDIA RTX 4070 Ti Super', category: 'gpu', price: 18999, oldPrice: 21999, image: 'img/NVIDIA RTX 4070 Ti Super.png', badge: 'Nuevo', desc: 'Rendimiento excepcional para gaming 1440p', specs: ['16GB GDDR6X', '8448 CUDA Cores', 'PCIe 4.0 x16', 'Ray Tracing 3ra Gen', '285W TDP', 'DLSS 3.0'] },
+      { id: 8, name: 'Corsair RM1000x 1000W', category: 'psu', price: 4199, oldPrice: null, image: 'img/Corsair RM1000x 1000W.png', badge: null, desc: 'Fuente modular 80+ Gold', specs: ['1000W', '80 PLUS Gold', 'Fully Modular', 'Zero RPM Fan Mode', '140mm Fan', '10 años garantía'] },
+      { id: 9, name: 'NZXT H7 Flow', category: 'case', price: 2899, oldPrice: null, image: 'img/case.png', badge: null, desc: 'Gabinete ATX con excelente airflow', specs: ['Mid-Tower ATX', 'Panel frontal perforado', '3x 120mm fans', 'Tempered Glass', 'USB-C frontal', 'Cable management'] },
+      { id: 10, name: 'Noctua NH-D15 Chromax', category: 'cooling', price: 2499, oldPrice: null, image: 'img/cooler.png', badge: 'Top', desc: 'El mejor cooler de aire del mercado', specs: ['Dual Tower', '2x NF-A15 PWM', '250W TDP', '24.6 dBA', 'Compatibilidad AM5/LGA1700', '6 años garantía'] },
+      { id: 11, name: 'LG UltraGear 27GP850-B', category: 'monitor', price: 8999, oldPrice: 10499, image: 'img/monitor.png', badge: '15% OFF', desc: 'Monitor gaming 1440p 165Hz', specs: ['27" Nano IPS', '2560x1440 QHD', '165Hz (OC 180Hz)', '1ms GtG', 'HDR 400', 'G-Sync Compatible'] },
+      { id: 12, name: 'Logitech G Pro X Superlight 2', category: 'peripherals', price: 3499, oldPrice: null, image: 'img/mouse.png', badge: null, desc: 'Mouse inalámbrico ultraligero para esports', specs: ['60g peso', 'Sensor HERO 2', '32,000 DPI', 'Lightspeed Wireless', '95h batería', 'Zero-additive PTFE'] },
+      { id: 13, name: 'Corsair K100 RGB', category: 'peripherals', price: 4999, oldPrice: 5499, image: 'img/keyboard.png', badge: null, desc: 'Teclado mecánico flagship', specs: ['Cherry MX Speed', 'PBT Keycaps', 'iCUE Control Wheel', 'USB Passthrough', '8000Hz Polling', 'Macro Keys'] },
+      { id: 14, name: 'WD Black SN850X 4TB', category: 'storage', price: 7999, oldPrice: null, image: 'img/ssd4tb.png', badge: null, desc: 'SSD NVMe de alta capacidad', specs: ['4TB Capacidad', '7,300 MB/s Lectura', '6,600 MB/s Escritura', 'PCIe Gen4 NVMe', 'Heatsink incluido', 'PS5 Compatible'] },
+      { id: 15, name: 'AMD Radeon RX 7900 XTX', category: 'gpu', price: 23999, oldPrice: 27999, image: 'img/rx7900.png', badge: '15% OFF', desc: 'GPU AMD flagship para gaming 4K', specs: ['24GB GDDR6', '6144 Stream Processors', 'PCIe 4.0', 'Ray Accelerators', '355W TDP', 'FSR 3.0'] },
+      { id: 16, name: 'Kingston Fury Beast DDR5 64GB', category: 'ram', price: 5999, oldPrice: null, image: 'img/ram64.png', badge: null, desc: 'Kit de memoria para workstations', specs: ['64GB (2x32GB)', 'DDR5-5600 MHz', 'CL40', 'Intel XMP 3.0', 'Plug & Play', 'On-die ECC'] },
+      { id: 17, name: 'MSI MPG Z790 Carbon WiFi', category: 'mobo', price: 8999, oldPrice: null, image: 'img/mobopremium.png', badge: null, desc: 'Motherboard Intel premium para overclocking', specs: ['Intel LGA 1700', 'DDR5 7600+ MHz OC', '4x M.2 Slots', 'WiFi 6E + BT 5.3', '2.5G + 1G LAN', '19 fases VRM'] },
+      { id: 18, name: 'Corsair iCUE H150i Elite', category: 'cooling', price: 4499, oldPrice: null, image: 'img/liquidcooling.png', badge: null, desc: 'Refrigeración líquida AIO 360mm', specs: ['Radiador 360mm', '3x AF120 RGB Elite', 'Pantalla LCD IPS', '350W TDP', 'Low-noise pump', '5 años garantía'] },
+      { id: 19, name: 'ASUS ROG Swift PG32UQX', category: 'monitor', price: 24999, oldPrice: 29999, image: 'img/monitor4k.png', badge: 'Premium', desc: 'Monitor 4K 144Hz Mini-LED', specs: ['32" Mini-LED IPS', '3840x2160 4K', '144Hz', '1ms GTG', 'HDR 1400', 'G-Sync Ultimate'] },
+      { id: 20, name: 'Laptop ASUS ROG Zephyrus G16', category: 'laptops', price: 42999, oldPrice: null, image: 'img/laptopgaming.png', badge: 'Nuevo', desc: 'Laptop gaming ultradelgada', specs: ['Intel i9-14900HX', 'RTX 4070 8GB', '32GB DDR5', '1TB NVMe SSD', '16" OLED 240Hz', '2.5cm grosor'] },
+      { id: 21, name: 'Laptop Lenovo ThinkPad X1 Carbon', category: 'laptops', price: 34999, oldPrice: 38999, image: 'img/laptopwork.png', badge: null, desc: 'Laptop empresarial ultraligera', specs: ['Intel i7-1365U', '32GB LPDDR5', '1TB SSD', '14" 2.8K OLED', '1.12 kg peso', 'MIL-STD-810H'] },
+      { id: 22, name: 'Seasonic Prime TX-850', category: 'psu', price: 5499, oldPrice: null, image: 'img/psutitanium.png', badge: 'Top', desc: 'Fuente 80+ Titanium', specs: ['850W', '80 PLUS Titanium', 'Fully Modular', 'Hybrid Fan Control', 'Fluid Dynamic Bearing', '12 años garantía'] },
+      { id: 23, name: 'Lian Li O11 Dynamic EVO', category: 'case', price: 3999, oldPrice: null, image: 'img/casepremium.png', badge: null, desc: 'Gabinete premium para builds de exhibición', specs: ['Mid-Tower ATX/E-ATX', 'Dual-chamber design', 'Reversible layout', '4x Tempered Glass', 'Modular backpanel', 'hasta 420mm rad'] },
+      { id: 24, name: 'HyperX Cloud III Wireless', category: 'peripherals', price: 2999, oldPrice: 3499, image: 'img/headset.png', badge: null, desc: 'Headset gaming inalámbrico', specs: ['DTS Headphone:X', '53mm drivers', '120h batería', '2.4GHz Wireless', 'Mic desmontable', 'Memory foam pads'] },
+      { id: 25, name: 'AMD Ryzen 7 7800X3D', category: 'cpu', price: 9999, oldPrice: 11499, image: 'img/ryzen7.png', badge: '#1 Gaming', desc: 'El mejor CPU gaming gracias a V-Cache', specs: ['8 Cores / 16 Threads', '4.2 GHz Base / 5.0 GHz Boost', 'AM5 Socket', '120W TDP', '104MB Cache (3D V-Cache)', 'PCIe 5.0'] },
+      { id: 26, name: 'NVIDIA RTX 4060 Ti 16GB', category: 'gpu', price: 11999, oldPrice: null, image: 'img/rtx4060.png', badge: null, desc: 'GPU ideal para gaming 1080p/1440p', specs: ['16GB GDDR6', '4352 CUDA Cores', 'PCIe 4.0 x8', 'Ray Tracing 3ra Gen', '165W TDP', 'DLSS 3.0'] },
+      { id: 27, name: 'PC Armada Gaming Starter', category: 'prebuilt', price: 18999, oldPrice: 22999, image: 'img/pcstarter.png', badge: 'Bundle', desc: 'PC completa lista para gaming 1080p', specs: ['Ryzen 5 7600', 'RTX 4060 8GB', '16GB DDR5', '500GB NVMe', 'Windows 11 Home', 'WiFi 6'] },
+      { id: 28, name: 'PC Armada Workstation Pro', category: 'prebuilt', price: 64999, oldPrice: null, image: 'img/pcwork.png', badge: 'Pro', desc: 'Workstation para creadores de contenido', specs: ['Ryzen 9 7950X', 'RTX 4080 Super 16GB', '64GB DDR5', '2TB NVMe + 4TB HDD', 'Windows 11 Pro', '1000W 80+ Gold'] },
+    ];
+
+    const categories = [
+      { id: 'all', name: 'Todos', icon: 'grid' },
+      { id: 'gpu', name: 'Tarjetas Gráficas', icon: 'monitor' },
+      { id: 'cpu', name: 'Procesadores', icon: 'cpu' },
+      { id: 'ram', name: 'Memoria RAM', icon: 'hard-drive' },
+      { id: 'storage', name: 'Almacenamiento', icon: 'database' },
+      { id: 'mobo', name: 'Motherboards', icon: 'circuit-board' },
+      { id: 'cooling', name: 'Enfriamiento', icon: 'snowflake' },
+      { id: 'psu', name: 'Fuentes de Poder', icon: 'zap' },
+      { id: 'case', name: 'Gabinetes', icon: 'box' },
+      { id: 'monitor', name: 'Monitores', icon: 'monitor' },
+      { id: 'peripherals', name: 'Periféricos', icon: 'mouse' },
+      { id: 'laptops', name: 'Laptops', icon: 'laptop' },
+      { id: 'prebuilt', name: 'PC Armadas', icon: 'server' },
+    ];
+
+    // Pages
+    function renderHome() {
+      return `
+        <section class="relative overflow-hidden py-20 px-4">
+          <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 via-transparent to-blue-900/20"></div>
+          <div class="max-w-7xl mx-auto relative">
+            <div class="text-center max-w-3xl mx-auto">
+              <div class="inline-block px-4 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded-full text-xs text-cyan-300 font-mono mb-6">🚀 NUEVA COLECCIÓN 2026</div>
+              <h2 class="text-4xl md:text-6xl font-black mb-4 leading-tight">Potencia tu <span class="gradient-text">mundo digital</span></h2>
+              <p id="slogan-display" class="text-lg text-gray-400 mb-8">Tu tecnología, nuestra pasión. Las mejores computadoras y componentes al mejor precio.</p>
+              <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="navigateTo('catalog')" class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition flex items-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5"></i>Ver Catálogo</button>
+                <button onclick="navigateTo('promos')" class="px-8 py-3 border border-cyan-500/50 rounded-xl font-semibold text-cyan-400 hover:bg-cyan-500/10 transition flex items-center gap-2"><i data-lucide="percent" class="w-5 h-5"></i>Promociones</button>
+              </div>
+            </div>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${products.filter(p => p.badge).slice(0, 3).map(p => productCard(p)).join('')}
+            </div>
+          </div>
+        </section>
+        <section class="py-16 px-4 bg-nova-card/50">
+          <div class="max-w-5xl mx-auto">
+            <h3 class="text-2xl font-bold text-center mb-10">Lo que dicen nuestros clientes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${renderReviews()}
+            </div>
+          </div>
+        </section>
+        <section class="py-16 px-4">
+          <div class="max-w-2xl mx-auto text-center">
+            <h3 class="text-2xl font-bold mb-3">Suscríbete a nuestro Newsletter</h3>
+            <p class="text-gray-400 mb-6">Recibe ofertas exclusivas, novedades y contenido tech directo a tu correo.</p>
+            <form onsubmit="event.preventDefault();showToast('¡Suscripción exitosa! 🎉')" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <input type="email" placeholder="tu@email.com" required class="flex-1 bg-nova-surface border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500">
+              <button type="submit" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition text-sm">Suscribirse</button>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderReviews() {
+      const reviews = [
+        { name: 'Carlos M.', rating: 5, text: 'Armé mi PC gaming con componentes de TechNova. Excelente asesoría y precios competitivos. El envío express llegó al día siguiente.', date: 'Hace 2 semanas' },
+        { name: 'María G.', rating: 5, text: 'Compré mi laptop para trabajo y estudio. El proceso fue super fácil y el soporte me ayudó a elegir la mejor opción para mi presupuesto.', date: 'Hace 1 mes' },
+        { name: 'Roberto S.', rating: 4, text: 'Gran variedad de GPUs. Conseguí mi RTX 4070 Ti a buen precio con MSI. La única mejora sería más opciones de envío gratuito.', date: 'Hace 3 semanas' },
+      ];
+      return reviews.map(r => `
+        <div class="bg-nova-surface rounded-2xl p-6 border border-gray-700/50">
+          <div class="flex items-center gap-1 mb-3">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+          <p class="text-sm text-gray-300 mb-4">"${r.text}"</p>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-cyan-400">${r.name}</span>
+            <span class="text-xs text-gray-500">${r.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Corregido con la etiqueta img nativa
+// Función productCard corregida y optimizada
+    function productCard(p) {
+      return `
+        <div class="bg-nova-card border border-gray-800 rounded-2xl p-5 card-glow transition-all hover:-translate-y-1 relative group">
+          ${p.badge ? `<span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">${p.badge}</span>` : ''}
+          <div class="w-full h-48 rounded-xl bg-nova-surface flex items-center justify-center mb-4 overflow-hidden p-4">
+            <img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="handleImageError(this)">
+          </div>
+          <h4 class="font-semibold text-sm mb-1 leading-tight">${p.name}</h4>
+          <p class="text-xs text-gray-500 mb-3">${p.desc}</p>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg font-bold text-cyan-400">$${p.price.toLocaleString()}</span>
+            ${p.oldPrice ? `<span class="text-xs text-gray-500 line-through">$${p.oldPrice.toLocaleString()}</span>` : ''}
+          </div>
+          <div class="flex gap-2">
+            <button onclick="addToCart(${p.id})" class="flex-1 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1"><i data-lucide="shopping-cart" class="w-3 h-3"></i>Agregar</button>
+            <button onclick="showProduct(${p.id})" class="px-3 py-2 bg-nova-surface hover:bg-gray-700 rounded-lg text-xs transition"><i data-lucide="eye" class="w-3 h-3"></i></button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      return `
+        <section class="py-10 px-4 max-w-7xl mx-auto">
+          <h2 class="text-3xl font-bold mb-2">Catálogo</h2>
+          <p class="text-gray-400 mb-8">Encuentra los mejores componentes y equipos de cómputo</p>
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${categories.map(c => `<button onclick="filterCategory('${c.id}')" class="cat-btn px-4 py-2 rounded-lg text-xs font-medium border transition ${c.id === 'all' ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-300' : 'bg-nova-surface border-gray-700 text-gray-400 hover:border-cyan-500/50'}" data-cat="${c.id}">${c.name}</button>`).join('')}
+          </div>
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            ${products.map(p => productCard(p)).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPromos() {
+      return `
+        <section class="py-10 px-4 max-w-7xl mx-auto">
+          <h2 class="text-3xl font-bold mb-2">🔥 Promociones Activas</h2>
+          <p class="text-gray-400 mb-8">Aprovecha nuestras mejores ofertas por tiempo limitado</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-gradient-to-br from-orange-900/30 to-red-900/30 border border-orange-500/30 rounded-2xl p-6">
+              <div class="text-3xl mb-3">🔥</div>
+              <h3 class="text-xl font-bold mb-2 text-orange-300">Cyber Week</h3>
+              <p class="text-sm text-gray-300 mb-3">Hasta <span class="font-bold text-2xl text-orange-400">30% OFF</span> en todas las tarjetas gráficas NVIDIA y AMD.</p>
+              <p class="text-xs text-gray-500">Válido hasta el 30 de noviembre 2026</p>
+              <button onclick="navigateTo('catalog');setTimeout(()=>filterCategory('gpu'),100)" class="mt-4 px-4 py-2 bg-orange-600 hover:bg-orange-500 rounded-lg text-sm font-semibold transition">Ver GPUs</button>
+            </div>
+            <div class="bg-gradient-to-br from-blue-900/30 to-purple-900/30 border border-blue-500/30 rounded-2xl p-6">
+              <div class="text-3xl mb-3">💳</div>
+              <h3 class="text-xl font-bold mb-2 text-blue-300">Meses Sin Intereses</h3>
+              <p class="text-sm text-gray-300 mb-3">Compra a <span class="font-bold text-2xl text-blue-400">3, 6 o 12 MSI</span> en procesadores AMD Ryzen seleccionados.</p>
+              <p class="text-xs text-gray-500">Con tarjetas participantes. Monto mínimo $5,000</p>
+              <button onclick="navigateTo('catalog');setTimeout(()=>filterCategory('cpu'),100)" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-semibold transition">Ver CPUs</button>
+            </div>
+            <div class="bg-gradient-to-br from-emerald-900/30 to-teal-900/30 border border-emerald-500/30 rounded-2xl p-6">
+              <div class="text-3xl mb-3">🚚</div>
+              <h3 class="text-xl font-bold mb-2 text-emerald-300">Envío Gratis</h3>
+              <p class="text-sm text-gray-300 mb-3">En todas las compras mayores a <span class="font-bold text-2xl text-emerald-400">$15,000 MXN</span> a toda la República.</p>
+              <p class="text-xs text-gray-500">Entrega en 3-5 días hábiles</p>
+              <button onclick="navigateTo('catalog')" class="mt-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-sm font-semibold transition">Comprar Ahora</button>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Productos en Oferta</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${products.filter(p => p.oldPrice).map(p => productCard(p)).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+function renderBlog() {
+      const posts = [
+        { 
+          title: 'Guía: Cómo armar tu PC Gaming en 2026', 
+          desc: 'Todo lo que necesitas saber para elegir los componentes correctos según tu presupuesto.', 
+          video: true, 
+          tag: 'Guía', 
+          url: 'https://www.youtube.com/watch?v=7k-tqYk7eWw'
+        },
+        { 
+          title: 'RTX 5090 vs 4090: ¿Vale la pena esperar?', 
+          desc: 'Analizamos los rumores y benchmarks filtrados de la próxima generación de NVIDIA.', 
+          video: true, 
+          tag: 'Análisis', 
+          url: 'https://www.youtube.com/watch?v=gIn_y-uHwa4' 
+        },
+        { 
+          title: '10 errores comunes al armar tu primera PC', 
+          desc: 'Evita estos errores de principiante y ahorra tiempo y dinero en tu build.', 
+          video: false, 
+          tag: 'Tips', 
+          url: 'https://www.kingston.com/es/blog/gaming/top-10-pc-build-mistakes-beginners-make' 
+        },
+        { 
+          title: 'DDR5 vs DDR4: Benchmark comparativo 2024', 
+          desc: 'Comparamos rendimiento real en gaming y productividad. ¿Ya vale la pena DDR5?', 
+          video: true, 
+          tag: 'Benchmark', 
+          url: 'https://primetechsupport.com/es/blogs/reparacion-pc-gamer/ddr4-vs-ddr5-la-mejor-ram-para-gamers-y-profesionales-en-2024?srsltid=AfmBOorXkdF0ZjMB_sOivXjAC7ecQgasolhDHxh083F8ZbVSaSfHJOo_' 
+        },
+        { 
+          title: 'Mejores monitores gaming calidad-precio', 
+          desc: 'Nuestra selección de los mejores monitores para cada presupuesto y uso.', 
+          video: false, 
+          tag: 'Review', 
+          url: 'https://intercompras.com/blog/mejores-monitores-gamer-calidad-precio-en-2025/?srsltid=AfmBOooq8oJurT-pYML6jtZepkxqvvLv4Q9nEuRcK8H_IxNl4UwAeHUh' 
+        },
+      ];
+return `
+        <section class="py-10 px-4 max-w-5xl mx-auto">
+          <h2 class="text-3xl font-bold mb-2">Blog TechNova</h2>
+          <p class="text-gray-400 mb-8">Guías, reviews y noticias del mundo tech</p>
+          <div class="space-y-6">
+            ${posts.map((p, i) => `
+              <!-- Convertimos el artículo en un enlace HTML real -->
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="block bg-nova-card border border-gray-800 rounded-2xl p-6 hover:border-cyan-500/50 hover:scale-[1.01] transition duration-300 cursor-pointer">
+                <article class="flex items-start gap-4">
+                  <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-cyan-900/50 to-blue-900/50 flex items-center justify-center shrink-0 text-3xl">
+                    ${p.video ? '▶️' : '📝'}
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">${p.tag}</span>
+                      ${p.video ? '<span class="text-[10px] px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-mono">VIDEO</span>' : ''}
+                    </div>
+                    <h3 class="font-bold text-lg mb-1 text-white group-hover:text-cyan-400 transition">${p.title}</h3>
+                    <p class="text-sm text-gray-400">${p.desc}</p>
+                  </div>
+                </article>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAbout() {
+      return `
+        <section class="py-10 px-4 max-w-5xl mx-auto">
+          <h2 class="text-3xl font-bold mb-8">Sobre TechNova</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-nova-card border border-gray-800 rounded-2xl p-8">
+              <h3 class="text-xl font-bold mb-3 text-cyan-400">¿Quiénes Somos?</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">TechNova es una empresa mexicana fundada en 2018, dedicada a la venta de computadoras, componentes y periféricos de las mejores marcas del mundo. Somos un equipo de entusiastas de la tecnología comprometidos con ofrecer la mejor experiencia de compra, asesoría personalizada y soporte técnico de calidad. Contamos con más de 15,000 clientes satisfechos y somos distribuidores autorizados de NVIDIA, AMD, Intel, Corsair, ASUS y más.</p>
+            </div>
+            <div class="space-y-6">
+              <div class="bg-nova-card border border-gray-800 rounded-2xl p-6">
+                <h3 class="text-lg font-bold mb-2 text-cyan-400">Misión</h3>
+                <p class="text-gray-300 text-sm">Democratizar el acceso a tecnología de alta calidad en México, brindando productos originales, precios justos y un servicio excepcional que supere las expectativas de nuestros clientes.</p>
+              </div>
+              <div class="bg-nova-card border border-gray-800 rounded-2xl p-6">
+                <h3 class="text-lg font-bold mb-2 text-cyan-400">Visión</h3>
+                <p class="text-gray-300 text-sm">Ser la tienda de tecnología #1 en Latinoamérica para 2028, reconocida por nuestra innovación, calidad de servicio y compromiso con la comunidad tech.</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-nova-card border border-gray-800 rounded-2xl p-8 mb-8">
+            <h3 class="text-xl font-bold mb-4 text-cyan-400">Datos de Contacto</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="flex items-center gap-3"><i data-lucide="mail" class="w-5 h-5 text-cyan-400"></i><span class="text-gray-300">contacto@technova.mx</span></div>
+              <div class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-cyan-400"></i><span class="text-gray-300">+52 (55) 1234-5678</span></div>
+              <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-cyan-400"></i><span class="text-gray-300">Av. Paseo de la Reforma 222, Col. Juárez, CDMX, CP 06600</span></div>
+              <div class="flex items-center gap-3"><i data-lucide="clock" class="w-5 h-5 text-cyan-400"></i><span class="text-gray-300">Lun-Sáb: 9:00 - 20:00 | Dom: 10:00 - 16:00</span></div>
+            </div>
+          </div>
+          <div class="bg-nova-card border border-gray-800 rounded-2xl overflow-hidden">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.661095975791!2d-99.16869032412562!3d19.427023981862776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x789c5f4c34da8c0e!2sAv.%20Paseo%20de%20la%20Reforma%20222%2C%20Ju%C3%A1rez%2C%20Cuauht%C3%A9moc%2C%2006600%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFAQ() {
+      const faqs = [
+        { q: '¿Cuánto tarda en llegar mi pedido?', a: 'Envío Estándar: 3-5 días hábiles. Express: 1-2 días. Mismo día disponible en CDMX para pedidos antes de las 2pm.' },
+        { q: '¿Los productos tienen garantía?', a: 'Sí, todos nuestros productos cuentan con garantía del fabricante (1-5 años según marca) + 30 días de garantía TechNova por defectos.' },
+        { q: '¿Puedo pagar a meses sin intereses?', a: 'Sí, ofrecemos 3, 6 y 12 MSI con tarjetas Visa, Mastercard y AMEX participantes. Monto mínimo $5,000 MXN.' },
+        { q: '¿Cómo puedo cancelar mi pedido?', a: 'Puedes cancelar sin costo dentro de las primeras 2 horas después de comprar, siempre que no haya sido enviado. Contacta a soporte.' },
+        { q: '¿Realizan envíos a toda la República?', a: 'Sí, enviamos a los 32 estados de México. También hacemos envíos internacionales a EE.UU. con costo adicional.' },
+        { q: '¿Puedo recoger en tienda?', a: 'Sí, ofrecemos la opción de recoger en nuestra sucursal en Av. Reforma 222, CDMX. Selecciona "Recoger en tienda" al pagar.' },
+        { q: '¿Qué métodos de pago aceptan?', a: 'Tarjetas de crédito/débito (Visa, MC, AMEX), PayPal, transferencia bancaria SPEI, pago en OXXO y meses sin intereses.' },
+        { q: '¿Cómo funciona la garantía extendida?', a: 'Por un costo adicional puedes extender la garantía hasta 3 años. Cubre defectos de fábrica y fallas por uso normal.' },
+        { q: '¿Ofrecen servicio de armado de PC?', a: 'Sí, por $999 MXN armamos tu PC con los componentes que compres. Incluye instalación de sistema operativo y pruebas.' },
+        { q: '¿Puedo devolver un producto si no me gusta?', a: 'Tienes 15 días para devoluciones si el producto está sin usar y en empaque original. El reembolso se procesa en 5-10 días hábiles.' },
+        { q: '¿Tienen programa de lealtad?', a: 'Sí, TechNova Points te da 1 punto por cada $100 MXN de compra. Acumula y canjea por descuentos en tu próxima compra.' },
+        { q: '¿Los precios incluyen IVA?', a: 'Todos los precios mostrados en la tienda ya incluyen IVA (16%). En el carrito verás el desglose de subtotal + impuesto.' },
+      ];
+      return `
+        <section class="py-10 px-4 max-w-3xl mx-auto">
+          <h2 class="text-3xl font-bold mb-2">Preguntas Frecuentes</h2>
+          <p class="text-gray-400 mb-8">Respuestas a las dudas más comunes</p>
+          <div class="space-y-3">
+            ${faqs.map((f, i) => `
+              <div class="bg-nova-card border border-gray-800 rounded-xl overflow-hidden">
+                <button onclick="toggleFAQ(${i})" class="w-full flex items-center justify-between p-4 text-left hover:bg-nova-surface/50 transition">
+                  <span class="font-medium text-sm pr-4">${f.q}</span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-cyan-400 shrink-0 faq-icon-${i} transition-transform"></i>
+                </button>
+                <div id="faq-${i}" class="hidden px-4 pb-4">
+                  <p class="text-sm text-gray-400">${f.a}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <section class="py-10 px-4 max-w-3xl mx-auto">
+          <h2 class="text-3xl font-bold mb-2">Contacto</h2>
+          <p class="text-gray-400 mb-8">¿Tienes dudas? Escríbenos y te responderemos en menos de 24 horas.</p>
+          <form onsubmit="event.preventDefault();showToast('¡Mensaje enviado! Te contactaremos pronto. 📩')" class="bg-nova-card border border-gray-800 rounded-2xl p-8 space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="text-xs text-gray-400 mb-1 block" for="contact-name">Nombre</label><input id="contact-name" type="text" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+              <div><label class="text-xs text-gray-400 mb-1 block" for="contact-email">Email</label><input id="contact-email" type="email" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+            </div>
+            <div><label class="text-xs text-gray-400 mb-1 block" for="contact-subject">Asunto</label>
+              <select id="contact-subject" class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                <option>Consulta general</option><option>Soporte técnico</option><option>Seguimiento de pedido</option><option>Devoluciones</option><option>Asesoría de compra</option>
+              </select>
+            </div>
+            <div><label class="text-xs text-gray-400 mb-1 block" for="contact-msg">Mensaje</label><textarea id="contact-msg" rows="4" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500 resize-none"></textarea></div>
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition">Enviar Mensaje</button>
+          </form>
+        </section>
+      `;
+    }
+
+    function renderLogin() {
+      if (isLoggedIn) {
+        return `
+          <section class="py-10 px-4 max-w-md mx-auto">
+            <div class="bg-nova-card border border-gray-800 rounded-2xl p-8 text-center">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 mx-auto mb-4 flex items-center justify-center text-3xl">👤</div>
+              <h2 class="text-2xl font-bold mb-1">${currentUser}</h2>
+              <p class="text-gray-400 text-sm mb-6">Miembro desde 2026 • TechNova Points: 1,250</p>
+              <button onclick="isLoggedIn=false;currentUser=null;navigateTo('home');showToast('Sesión cerrada')" class="px-6 py-2 border border-gray-600 rounded-lg text-sm hover:bg-nova-surface transition">Cerrar Sesión</button>
+            </div>
+          </section>
+        `;
+      }
+      return `
+        <section class="py-10 px-4 max-w-md mx-auto">
+          <div class="bg-nova-card border border-gray-800 rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-center mb-6">Iniciar Sesión</h2>
+            <form id="login-form" onsubmit="event.preventDefault();handleLogin()" class="space-y-4">
+              <div><label class="text-xs text-gray-400 mb-1 block" for="login-email">Email</label><input id="login-email" type="email" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+              <div><label class="text-xs text-gray-400 mb-1 block" for="login-pass">Contraseña</label><input id="login-pass" type="password" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+              <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition">Ingresar</button>
+            </form>
+            <p class="text-center text-sm text-gray-500 mt-4">¿No tienes cuenta? <a onclick="navigateTo('register')" class="text-cyan-400 cursor-pointer hover:underline">Regístrate aquí</a></p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRegister() {
+      return `
+        <section class="py-10 px-4 max-w-md mx-auto">
+          <div class="bg-nova-card border border-gray-800 rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-center mb-6">Crear Cuenta</h2>
+            <form onsubmit="event.preventDefault();handleRegister()" class="space-y-4">
+              <div><label class="text-xs text-gray-400 mb-1 block" for="reg-name">Nombre completo</label><input id="reg-name" type="text" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+              <div><label class="text-xs text-gray-400 mb-1 block" for="reg-email">Email</label><input id="reg-email" type="email" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+              <div><label class="text-xs text-gray-400 mb-1 block" for="reg-phone">Teléfono</label><input id="reg-phone" type="tel" required class="w-full bg-nova-surface border border-gray-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500"></div>
+              <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition">Crear Cuenta</button>
+            </form>
+            <p class="text-center text-sm text-gray-500 mt-4">¿Ya tienes cuenta? <a onclick="navigateTo('login')" class="text-cyan-400 cursor-pointer hover:underline">Inicia sesión</a></p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrivacy() {
+      return `<section class="py-10 px-4 max-w-3xl mx-auto"><h2 class="text-3xl font-bold mb-6">Política de Privacidad</h2><div class="bg-nova-card border border-gray-800 rounded-2xl p-8 text-sm text-gray-300 space-y-4 leading-relaxed">
+        <p><strong class="text-white">1. Responsable del tratamiento:</strong> TechNova S.A. de C.V., con domicilio en Av. Paseo de la Reforma 222, Col. Juárez, CDMX.</p>
+        <p><strong class="text-white">2. Datos que recopilamos:</strong> Nombre, email, teléfono, dirección de envío, historial de compras y datos de navegación con fines de mejora del servicio.</p>
+        <p><strong class="text-white">3. Finalidad:</strong> Procesar pedidos, enviar comunicaciones comerciales (con consentimiento), mejorar la experiencia de usuario y cumplir obligaciones legales.</p>
+        <p><strong class="text-white">4. Derechos ARCO:</strong> Tienes derecho de Acceso, Rectificación, Cancelación y Oposición. Contacta: privacidad@technova.mx</p>
+        <p><strong class="text-white">5. Seguridad:</strong> Utilizamos cifrado SSL/TLS, servidores seguros y protocolos PCI-DSS para proteger tu información financiera.</p>
+        <p><strong class="text-white">6. Cookies:</strong> Utilizamos cookies funcionales y analíticas. Puedes desactivarlas en tu navegador.</p>
+        <p><strong class="text-white">7. Terceros:</strong> No vendemos ni compartimos datos personales con terceros, excepto proveedores de envío y procesadores de pago necesarios.</p>
+        <p class="text-gray-500">Última actualización: Noviembre 2026. Conforme a la LFPDPPP.</p>
+      </div></section>`;
+    }
+
+    function renderCancellation() {
+      return `<section class="py-10 px-4 max-w-3xl mx-auto"><h2 class="text-3xl font-bold mb-6">Política de Cancelación</h2><div class="bg-nova-card border border-gray-800 rounded-2xl p-8 text-sm text-gray-300 space-y-4 leading-relaxed">
+        <p><strong class="text-white">Cancelación sin costo:</strong> Puedes cancelar tu pedido dentro de las primeras 2 horas después de la compra, siempre que el paquete no haya sido entregado al servicio de paquetería.</p>
+        <p><strong class="text-white">Cancelación con pedido enviado:</strong> Si el paquete ya fue enviado, deberás rechazar la entrega o solicitar devolución una vez recibido. Se aplicará un cargo de $99 MXN por logística inversa.</p>
+        <p><strong class="text-white">Reembolsos:</strong> El reembolso se procesa en 5-10 días hábiles al mismo método de pago original. Pagos en OXXO se reembolsan vía SPEI.</p>
+        <p><strong class="text-white">Pedidos personalizados:</strong> PC armadas a medida no son cancelables una vez iniciado el ensamblaje (generalmente 1 hora después de la compra).</p>
+        <p><strong class="text-white">Cómo cancelar:</strong> Desde tu cuenta > Mis Pedidos > Cancelar, o contacta a soporte al +52 (55) 1234-5678.</p>
+      </div></section>`;
+    }
+
+    function renderReturns() {
+      return `<section class="py-10 px-4 max-w-3xl mx-auto"><h2 class="text-3xl font-bold mb-6">Política de Devolución</h2><div class="bg-nova-card border border-gray-800 rounded-2xl p-8 text-sm text-gray-300 space-y-4 leading-relaxed">
+        <p><strong class="text-white">Plazo:</strong> 15 días naturales a partir de la recepción del producto para solicitar devolución.</p>
+        <p><strong class="text-white">Condiciones:</strong> El producto debe estar sin uso, con todos los accesorios, manuales y empaque original en perfecto estado.</p>
+        <p><strong class="text-white">Productos no retornables:</strong> Software (una vez activado), componentes con sellos de garantía rotos, productos de higiene personal (audífonos in-ear abiertos).</p>
+        <p><strong class="text-white">Proceso:</strong> 1) Solicita tu devolución en línea. 2) Recibe guía de envío prepagada. 3) Envía el paquete. 4) Recibe reembolso en 5-10 días hábiles.</p>
+        <p><strong class="text-white">Garantía por defecto:</strong> Si el producto presenta falla de fábrica, tienes 30 días para cambio directo sin costo. Después aplica garantía del fabricante.</p>
+        <p><strong class="text-white">Contacto:</strong> devoluciones@technova.mx | +52 (55) 1234-5678 ext. 2</p>
+      </div></section>`;
+    }
+
+    // Corregido con la etiqueta img nativa en detalle
+    function renderProductDetail(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return '<p class="text-center py-20 text-gray-500">Producto no encontrado</p>';
+      return `
+        <section class="py-10 px-4 max-w-4xl mx-auto">
+          <button onclick="navigateTo('catalog')" class="flex items-center gap-2 text-sm text-gray-400 hover:text-cyan-400 mb-6 transition"><i data-lucide="arrow-left" class="w-4 h-4"></i>Volver al catálogo</button>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-nova-card border border-gray-800 rounded-2xl flex items-center justify-center py-12 px-6 h-96 overflow-hidden">
+              <img src="${p.image}" alt="${p.name}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/400?text=No+Found';">
+            </div>
+            <div>
+              ${p.badge ? `<span class="text-xs px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-medium">${p.badge}</span>` : ''}
+              <h2 class="text-2xl font-bold mt-3 mb-2">${p.name}</h2>
+              <p class="text-gray-400 mb-4">${p.desc}</p>
+              <div class="flex items-baseline gap-3 mb-6">
+                <span class="text-3xl font-bold text-cyan-400">$${p.price.toLocaleString()} MXN</span>
+                ${p.oldPrice ? `<span class="text-lg text-gray-500 line-through">$${p.oldPrice.toLocaleString()}</span>` : ''}
+              </div>
+              <h4 class="text-sm font-semibold mb-3 text-gray-300">Especificaciones:</h4>
+              <ul class="space-y-2 mb-6">
+                ${p.specs.map(s => `<li class="flex items-center gap-2 text-sm text-gray-400"><i data-lucide="check" class="w-4 h-4 text-cyan-400"></i>${s}</li>`).join('')}
+              </ul>
+              <button onclick="addToCart(${p.id})" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition flex items-center justify-center gap-2"><i data-lucide="shopping-cart" class="w-5 h-5"></i>Agregar al Carrito</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Navigation
+    function navigateTo(page, data) {
+      currentPage = page;
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      switch(page) {
+        case 'home': main.innerHTML = renderHome(); break;
+        case 'catalog': main.innerHTML = renderCatalog(); break;
+        case 'promos': main.innerHTML = renderPromos(); break;
+        case 'blog': main.innerHTML = renderBlog(); break;
+        case 'about': main.innerHTML = renderAbout(); break;
+        case 'faq': main.innerHTML = renderFAQ(); break;
+        case 'contact': main.innerHTML = renderContact(); break;
+        case 'login': main.innerHTML = renderLogin(); break;
+        case 'register': main.innerHTML = renderRegister(); break;
+        case 'privacy': main.innerHTML = renderPrivacy(); break;
+        case 'cancellation': main.innerHTML = renderCancellation(); break;
+        case 'returns': main.innerHTML = renderReturns(); break;
+        case 'product': main.innerHTML = renderProductDetail(data); break;
+        default: main.innerHTML = renderHome();
+      }
+      window.scrollTo(0, 0);
+      if(window.lucide) lucide.createIcons();
+    }
+
+    // Cart Functions
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, qty: 1 });
+      updateCartUI();
+      showToast(`${p.name} agregado al carrito ✓`);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(x => x.id !== id);
+      updateCartUI();
+      updateCartContent();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      }
+      updateCartUI();
+      updateCartContent();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cart-count');
+      if(!countEl) return;
+      const total = cart.reduce((s, i) => s + i.qty, 0);
+      if (total > 0) { countEl.textContent = total; countEl.classList.remove('hidden'); }
+      else { countEl.classList.add('hidden'); }
+    }
+
+    // Corregido con la etiqueta img nativa en carrito lateral
+    function updateCartContent() {
+      const itemsEl = document.getElementById('cart-items');
+      const summaryEl = document.getElementById('cart-summary');
+      const emptyEl = document.getElementById('cart-empty');
+      if(!itemsEl || !summaryEl || !emptyEl) return;
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '';
+        summaryEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      summaryEl.classList.remove('hidden');
+      itemsEl.innerHTML = cart.map(i => `
+        <div class="flex items-center gap-3 bg-nova-surface rounded-xl p-3">
+          <div class="w-12 h-12 bg-nova-card rounded-lg flex items-center justify-center overflow-hidden shrink-0 p-1">
+            <img src="${i.image}" alt="${i.name}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='https://placehold.co/50';">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium truncate">${i.name}</p>
+            <p class="text-xs text-cyan-400">$${i.price.toLocaleString()}</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="changeQty(${i.id},-1)" class="w-6 h-6 rounded bg-gray-700 text-xs flex items-center justify-center hover:bg-gray-600">-</button>
+            <span class="text-sm w-6 text-center">${i.qty}</span>
+            <button onclick="changeQty(${i.id},1)" class="w-6 h-6 rounded bg-gray-700 text-xs flex items-center justify-center hover:bg-gray-600">+</button>
+          </div>
+          <button onclick="removeFromCart(${i.id})" class="text-gray-500 hover:text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join('');
+      updateCart();
+      if(window.lucide) lucide.createIcons();
+    }
+
+    function updateCart() {
+      const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const iva = subtotal * 0.16;
+      const selectEl = document.getElementById('shipping-method');
+      const shippingMethod = selectEl ? selectEl.value : 'standard';
+      let shipping = 149;
+      if (shippingMethod === 'express') shipping = 299;
+      else if (shippingMethod === 'same_day') shipping = 499;
+      else if (shippingMethod === 'free' || subtotal >= 15000) shipping = 0;
+      const total = subtotal + iva + shipping;
+      
+      if(document.getElementById('cart-subtotal')) document.getElementById('cart-subtotal').textContent = `$${subtotal.toLocaleString()}`;
+      if(document.getElementById('cart-iva')) document.getElementById('cart-iva').textContent = `$${iva.toLocaleString(undefined,{maximumFractionDigits:0})}`;
+      if(document.getElementById('cart-shipping')) document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Gratis' : `$${shipping}`;
+      if(document.getElementById('cart-total')) document.getElementById('cart-total').textContent = `$${total.toLocaleString(undefined,{maximumFractionDigits:0})} MXN`;
+    }
+
+    function toggleCart() {
+      const sidebar = document.getElementById('cart-sidebar');
+      if(!sidebar) return;
+      sidebar.classList.toggle('hidden');
+      if (!sidebar.classList.contains('hidden')) updateCartContent();
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      showToast('¡Pedido procesado exitosamente! 🎉 Recibirás confirmación por email.');
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    // Utils
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function toggleChat() {
+      document.getElementById('chat-box').classList.toggle('hidden');
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chat-input');
+      if(!input) return;
+      const msg = input.value.trim();
+      if (!msg) return;
+      const messages = document.getElementById('chat-messages');
+      if(!messages) return;
+      messages.innerHTML += `<div class="bg-cyan-600/20 rounded-xl rounded-tr-none p-3 text-sm text-white max-w-[85%] ml-auto">${msg}</div>`;
+      input.value = '';
+      setTimeout(() => {
+        const replies = ['¡Gracias por tu mensaje! Un agente te atenderá pronto.', 'Puedo ayudarte con información de productos, envíos o devoluciones.', 'Nuestro horario de atención es Lun-Sáb 9:00-20:00.'];
+        messages.innerHTML += `<div class="bg-nova-surface rounded-xl rounded-tl-none p-3 text-sm text-gray-300 max-w-[85%]">${replies[Math.floor(Math.random()*replies.length)]}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('bg-cyan-500/20','border-cyan-500/50','text-cyan-300');
+        b.classList.add('bg-nova-surface','border-gray-700','text-gray-400');
+      });
+      const activeBtn = document.querySelector(`[data-cat="${cat}"]`);
+      if (activeBtn) { activeBtn.classList.add('bg-cyan-500/20','border-cyan-500/50','text-cyan-300'); activeBtn.classList.remove('bg-nova-surface','border-gray-700','text-gray-400'); }
+      const grid = document.getElementById('product-grid');
+      if(!grid) return;
+      const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+      grid.innerHTML = filtered.map(p => productCard(p)).join('');
+      if(window.lucide) lucide.createIcons();
+    }
+
+    function showProduct(id) { navigateTo('product', id); }
+
+    function toggleFAQ(i) {
+      const el = document.getElementById(`faq-${i}`);
+      if(el) el.classList.toggle('hidden');
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('login-email').value;
+      isLoggedIn = true;
+      currentUser = email.split('@')[0];
+      showToast(`¡Bienvenido, ${currentUser}! 👋`);
+      navigateTo('login');
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('reg-name').value;
+      isLoggedIn = true;
+      currentUser = name;
+      showToast(`¡Cuenta creada exitosamente! Bienvenido, ${name} 🎉`);
+      navigateTo('login');
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-[70] bg-nova-card border border-cyan-500/50 text-sm text-white px-6 py-3 rounded-xl shadow-lg slide-up';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+// Función auxiliar para controlar imágenes caídas sin romper el diseño
+    function handleImageError(imageElement) {
+      imageElement.onerror = null; // Evita bucles infinitos si la imagen de respaldo tampoco carga
+      imageElement.parentNode.innerHTML = '<span class="text-xs text-gray-500 font-mono">🖼️ Sin imagen</span>';
+    }
+
+    // Init
+    const defaultConfig = { store_name: 'TechNova', slogan: 'Tu tecnología, nuestra pasión' };
+
+    // Verificación segura del ElementSdk
+    if(window.elementSdk && window.elementSdk.init) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const name = config.store_name || defaultConfig.store_name;
+            const slogan = config.slogan || defaultConfig.slogan;
+            const header = document.getElementById('store-name-header');
+            if (header) header.textContent = name;
+            const sloganEl = document.getElementById('slogan-display');
+            if (sloganEl) sloganEl.textContent = slogan + '. Las mejores computadoras y componentes al mejor precio.';
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              { get: () => config.background_color || '#0a0e1a', set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+              { get: () => config.card_color || '#111827', set: (v) => { config.card_color = v; window.elementSdk.setConfig({ card_color: v }); } },
+              { get: () => config.text_color || '#ffffff', set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+              { get: () => config.accent_color || '#06b6d4', set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+              { get: () => config.surface_color || '#1e293b', set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            ],
+            borderables: [],
+            fontEditable: { get: () => config.font_family || 'Outfit', set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+            fontSizeable: { get: () => config.font_size || 16, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['store_name', config.store_name || defaultConfig.store_name],
+            ['slogan', config.slogan || defaultConfig.slogan]
+          ])
+        });
+    }
+
+    // Ejecución inicial segura
+    document.addEventListener('DOMContentLoaded', () => {
+        navigateTo('home');
+        if(window.lucide) lucide.createIcons();
+    });
+  </script>
+ </body>
+</html>
